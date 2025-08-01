@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Display Users</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8fa;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2c3e50;
+    }
+
+    .user-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+      padding: 1.5rem;
+      transition: transform 0.2s ease;
+      text-align: center;
+    }
+
+    .user-card:hover {
+      transform: translateY(-5px);
+    }
+
+    #userList {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .user-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    table,th,td{
+        border: 1px solid black;
+        border-collapse: collapse ;
+        padding: 7px;
+        width: 70%;
+
+    }
+
+    .phone_column{
+        width: 100px;
+    }
+
+    .user-card strong {
+      color: #34495e;
+    }
+
+    .user-card p {
+      margin: 0.4rem 0;
+    }
+
+    .error {
+      text-align: center;
+      color: #c0392b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Users List</h2>
+  
+  <table>
+    <thead>
+        <tr>
+            <th>
+                Name: 
+            </th>
+            <th>
+                Username: 
+            </th>
+            <th>
+                Email: 
+            </th>
+            <th class = "phone_column">
+                Phone: 
+            </th>
+        </tr>
+    </thead>
+    <tbody id="userList">
+
+    </tbody>
+  </table>
+    <script>
+        fetch('https://jsonplaceholder.typicode.com/users')
+        .then(response => {
+            return response.json()}
+        )
+        .then(users  => {
+            const container = document.getElementById('userList');
+            container.innerHTML = '';
+
+            users.map(user => {
+            const imageURL = 'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg';
+
+            const userInfo = `
+                <tr>
+                <td>${user.name}</td>
+                <td>${user.username}</td>
+                <td>${user.email}</td>
+                <td class = "phone_column">${user.phone}</td>
+                </tr>
+               
+                
+                
+            `;
+             container.innerHTML += userInfo;
+
+             });
+
+
+        })
+        .catch(error => {
+            console.error(error)
+        })
+        .finally(()=>{
+            console.log('Check complete');
+        })
+
+
+    </script>
+
+</body>
+</html>
